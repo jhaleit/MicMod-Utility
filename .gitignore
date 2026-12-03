@@ -1,0 +1,11 @@
+.DS_Store
+._*
+build/
+MicMod Utility.app/
+extracted_firmware/
+backups/
+*.up
+*.exe
+reset_6801.bin
+*.o
+*.dSYM/
