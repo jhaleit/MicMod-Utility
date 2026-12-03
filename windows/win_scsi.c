@@ -138,6 +138,7 @@ bool dm40_write_flash(dm40_scsi_t *d, const uint8_t *b, uint32_t l, uint32_t a, 
 bool dm40_write_ram(dm40_scsi_t *d, uint32_t ra, const uint8_t *b, uint32_t l, char *e, size_t el) { return scsi_cmd(d, 0x09, b, l, ra, false, e, el); }
 bool dm40_run_ram(dm40_scsi_t *d, uint32_t ra, char *e, size_t el) { bool ok = scsi_cmd(d, 0x0A, NULL, 0, ra, true, e, el); if (ok && d) d->rebooted = true; return ok; }
 bool dm40_get_flash_crc(dm40_scsi_t *d, uint32_t a, uint32_t l, uint16_t *crc, char *e, size_t el) {
+    (void)d;
     uint8_t cdb[16] = {0xC0, 0x82}, resp[2] = {0};
     cdb[2] = (uint8_t)l; cdb[3] = (uint8_t)(l>>8); cdb[4] = (uint8_t)(l>>16); cdb[5] = (uint8_t)(l>>24);
     cdb[6] = (uint8_t)a; cdb[7] = (uint8_t)(a>>8); cdb[8] = (uint8_t)(a>>16); cdb[9] = (uint8_t)(a>>24);

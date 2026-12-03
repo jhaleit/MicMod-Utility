@@ -142,7 +142,9 @@ bool win_download_firmware(const char *dest_dir, dm40_progress_fn pfn, dm40_log_
     if (!ok || status < 200 || status >= 300) {
         snprintf(err, err_len, ok ? "Download failed (HTTP %lu)." : "HTTP download failed (error %lu).",
                  ok ? (unsigned long)status : (unsigned long)GetLastError());
-        if (hr) WinHttpCloseHandle(hr); if (hc) WinHttpCloseHandle(hc); if (hs) WinHttpCloseHandle(hs);
+        if (hr) WinHttpCloseHandle(hr);
+        if (hc) WinHttpCloseHandle(hc);
+        if (hs) WinHttpCloseHandle(hs);
         return false;
     }
     WinHttpQueryHeaders(hr, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER, NULL, &clen, &csz, NULL);

@@ -58,7 +58,7 @@ bool win_create_main_window(HINSTANCE inst, int nShow) {
     g_app.font = CreateFontW(-13, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
     g_app.bold_font = CreateFontW(-17, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
     g_app.mono_font = CreateFontW(-12, 0, 0, 0, FW_NORMAL, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, FIXED_PITCH, L"Consolas");
-    WNDCLASSW wc = { .lpfnWndProc = MainWndProc, .hInstance = inst, .hCursor = LoadCursorW(NULL, IDC_ARROW),
+    WNDCLASSW wc = { .lpfnWndProc = MainWndProc, .hInstance = inst, .hCursor = LoadCursorW(NULL, MAKEINTRESOURCEW(32512)),
                      .hbrBackground = g_app.bg_brush, .lpszClassName = L"MicModUtilityMain" };
     RegisterClassW(&wc);
     RECT rc = {0, 0, 680, 748};

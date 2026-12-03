@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 typedef struct { bool ok; char title[64]; char body[512]; bool is_fw_install; } WorkDone;
-typedef struct { int op; dm40_role_t role; char path[MAX_PATH]; char path2[MAX_PATH]; dm40_mod_opts_t opts; } WorkReq;
+typedef struct { int op; dm40_role_t role; char path[512]; char path2[512]; dm40_mod_opts_t opts; } WorkReq;
 
 static void post_prog(double frac, const char *s, void *ctx) {
     (void)ctx;
@@ -55,7 +55,7 @@ void win_trigger_poll(void) {
 static unsigned __stdcall work_thread(void *p) {
     WorkReq *req = (WorkReq *)p;
     WorkDone *done = calloc(1, sizeof(*done));
-    char fw[MAX_PATH], bk[MAX_PATH], rst[MAX_PATH], err[256] = "";
+    char fw[MAX_PATH], bk[MAX_PATH], rst[512], err[256] = "";
     win_firmware_dir(fw, sizeof(fw)); win_backups_dir(bk, sizeof(bk));
     snprintf(rst, sizeof(rst), "%s\\%s", fw, DM40_RST_FILE);
     if (req->op == 1) {
@@ -156,7 +156,7 @@ void win_handle_command(WORD id, WORD code) {
         if (!win_choose_file(g_app.hwnd, true, L"Firmware (*.up)\0*.up\0",
                              role == DM40_ROLE_RX ? "DM40_Pro_RX_custom.up" : "DM40_Pro_TX_custom.up", NULL, dst, sizeof(dst))) return;
         win_firmware_dir(fw, sizeof(fw));
-        char src[MAX_PATH]; snprintf(src, sizeof(src), "%s\\%s", fw, role == DM40_ROLE_RX ? DM40_RX_STOCK_FILE : DM40_TX_STOCK_FILE);
+        char src[512]; snprintf(src, sizeof(src), "%s\\%s", fw, role == DM40_ROLE_RX ? DM40_RX_STOCK_FILE : DM40_TX_STOCK_FILE);
         dm40_mod_opts_t opts = win_read_options(&g_app);
         if (dm40_build_modified_up(src, dst, &opts, err, sizeof(err))) {
             win_append_log("Exported modified .up firmware.");
