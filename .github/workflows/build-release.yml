@@ -12,6 +12,11 @@ on:
         type: boolean
         required: true
         default: true
+      build_macos:
+        description: "Also rebuild macOS on GitHub runner"
+        type: boolean
+        required: true
+        default: false
   push:
     tags:
       - "v*"
@@ -21,6 +26,7 @@ permissions:
 
 jobs:
   build-macos:
+    if: github.event_name == 'push' || inputs.build_macos
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -78,9 +84,15 @@ jobs:
 
   publish-release:
     needs: [build-macos, build-windows, build-linux]
-    if: github.event_name == 'push' || inputs.upload_release
+    if: >-
+      always() &&
+      needs.build-windows.result == 'success' &&
+      needs.build-linux.result == 'success' &&
+      (needs.build-macos.result == 'success' || needs.build-macos.result == 'skipped') &&
+      (github.event_name == 'push' || inputs.upload_release)
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -90,6 +102,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
         run: |
+          if [ ! -f dist/MicMod-Utility-v1.0.0-macOS-universal.zip ]; then
+            cp release/MicMod-Utility-v1.0.0-macOS-universal.zip dist/
+          fi
           cd dist
           sha256sum MicMod-Utility-v* > SHA256SUMS.txt
           cat SHA256SUMS.txt
