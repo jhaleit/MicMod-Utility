@@ -19,7 +19,7 @@ NSView *DM40MakeFirmwareSetupView(NSRect frame, id target, SEL openLinkSel, SEL 
         initWithString:@"Firmware download link: "
             attributes:@{NSFontAttributeName: font, NSForegroundColorAttributeName: [NSColor secondaryLabelColor], NSParagraphStyleAttributeName: ps}];
     [attr appendAttributedString:[[NSAttributedString alloc]
-        initWithString:DM40_OFFICIAL_FW_URL
+        initWithString:@DM40_OFFICIAL_FW_URL
             attributes:@{NSFontAttributeName: font, NSForegroundColorAttributeName: [NSColor linkColor],
                          NSUnderlineStyleAttributeName: @(NSUnderlineStyleSingle), NSParagraphStyleAttributeName: ps}]];
     linkBtn.attributedTitle = attr;

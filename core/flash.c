@@ -6,7 +6,9 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#ifndef _WIN32
 #include <unistd.h>
+#endif
 
 static void emit_log(dm40_log_fn fn, void *ctx, const char *fmt, ...) {
     if (!fn) return;
@@ -63,7 +65,7 @@ static bool enter_bootloader_and_open(dm40_role_t hint_role, dm40_scsi_t *scsi,
     emit_log(lfn, ctx, "Found %s (%s, PID 0x%04X). Sending HID reboot command...", prod, dm40_role_name(role), pid);
     if (!dm40_hid_enter_bootloader(role, err, err_len)) return false;
     for (int i = 0; i < 40; i++) {
-        usleep(250000);
+        dm40_sleep_ms(250);
         dm40_device_status_t poll = {0};
         if (dm40_scsi_probe(&poll)) { st.scsi_found = true; break; }
     }
@@ -73,7 +75,7 @@ static bool enter_bootloader_and_open(dm40_role_t hint_role, dm40_scsi_t *scsi,
         snprintf(err, err_len, "Timed out waiting for SMTLINK bootloader. %s", diag);
         return false;
     }
-    usleep(400000);
+    dm40_sleep_ms(400);
     return dm40_scsi_open(scsi, err, err_len);
 }
 
@@ -151,12 +153,16 @@ bool dm40_backup_device(dm40_role_t target_role, const char *fw_dir, const char 
 
     time_t now = time(NULL);
     struct tm tm_now;
+#ifdef _WIN32
+    localtime_s(&tm_now, &now);
+#else
     localtime_r(&now, &tm_now);
-    mkdir(backup_root, 0755);
+#endif
+    dm40_mkdir_p(backup_root);
     snprintf(out_dir, out_len, "%s/%04d%02d%02d_%02d%02d%02d_%s", backup_root,
              tm_now.tm_year + 1900, tm_now.tm_mon + 1, tm_now.tm_mday,
              tm_now.tm_hour, tm_now.tm_min, tm_now.tm_sec, matched_tag);
-    mkdir(out_dir, 0755);
+    dm40_mkdir_p(out_dir);
 
     char mf_path[512], fw_dst[512];
     snprintf(mf_path, sizeof(mf_path), "%s/manifest.json", out_dir);

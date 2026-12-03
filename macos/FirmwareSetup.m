@@ -169,7 +169,7 @@ static void dl_log_cb(const char *line, void *ctx) {
                   log:(void (^)(NSString *))onLog completion:(void (^)(BOOL, NSString *))onDone {
     self.destDir = destDir; self.onProgress = onProgress; self.onLog = onLog; self.onDone = onDone;
     self.session = [NSURLSession sessionWithConfiguration:[NSURLSessionConfiguration defaultSessionConfiguration] delegate:self delegateQueue:nil];
-    [[self.session downloadTaskWithURL:[NSURL URLWithString:DM40_OFFICIAL_FW_URL]] resume];
+    [[self.session downloadTaskWithURL:[NSURL URLWithString:@DM40_OFFICIAL_FW_URL]] resume];
 }
 
 - (void)finishWithOk:(BOOL)ok err:(NSString *)err {

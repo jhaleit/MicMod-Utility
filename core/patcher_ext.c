@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
 
 static uint16_t get_le16(const uint8_t *p) { return (uint16_t)(p[0] | ((uint16_t)p[1] << 8)); }
 static void put_le16(uint8_t *p, uint16_t v) { p[0] = (uint8_t)(v & 0xFFu); p[1] = (uint8_t)((v >> 8) & 0xFFu); }
@@ -151,9 +150,19 @@ void dm40_patch_tx_hw(uint8_t *buf, const dm40_mod_opts_t *o) {
 
 bool dm40_patcher_self_test(const char *fw_dir) {
     char tx_stock[512], tx_nd[512], rx_stock[512], err[256];
-    const char *tmp_nd = "/tmp/dm40_test_nd.up", *tmp_all = "/tmp/dm40_test_all.up";
-    const char *tmp_95 = "/tmp/dm40_test_95.up", *tmp_rx = "/tmp/dm40_test_rx.up";
-    const char *tmp_byp_tx = "/tmp/dm40_test_byp_tx.up", *tmp_byp_rx = "/tmp/dm40_test_byp_rx.up";
+    char tmp_nd[512], tmp_all[512], tmp_95[512], tmp_rx[512], tmp_byp_tx[512], tmp_byp_rx[512];
+#ifdef _WIN32
+    const char *td = getenv("TEMP");
+    if (!td || !td[0]) td = ".";
+#else
+    const char *td = "/tmp";
+#endif
+    snprintf(tmp_nd, sizeof(tmp_nd), "%s/dm40_test_nd.up", td);
+    snprintf(tmp_all, sizeof(tmp_all), "%s/dm40_test_all.up", td);
+    snprintf(tmp_95, sizeof(tmp_95), "%s/dm40_test_95.up", td);
+    snprintf(tmp_rx, sizeof(tmp_rx), "%s/dm40_test_rx.up", td);
+    snprintf(tmp_byp_tx, sizeof(tmp_byp_tx), "%s/dm40_test_byp_tx.up", td);
+    snprintf(tmp_byp_rx, sizeof(tmp_byp_rx), "%s/dm40_test_byp_rx.up", td);
     snprintf(tx_stock, sizeof(tx_stock), "%s/DM40_Pro_TX_V1.0.6_20250423.up", fw_dir);
     snprintf(tx_nd, sizeof(tx_nd), "%s/DM40_Pro_TX_V1.0.6_20250423_no_denoise.up", fw_dir);
     snprintf(rx_stock, sizeof(rx_stock), "%s/DM40_Pro_RX_V1.0.6_20250423.up", fw_dir);
@@ -243,6 +252,6 @@ bool dm40_patcher_self_test(const char *fw_dir) {
         ok = ok && m;
     } else { ok = false; }
 
-    unlink(tmp_nd); unlink(tmp_all); unlink(tmp_95); unlink(tmp_rx); unlink(tmp_byp_tx); unlink(tmp_byp_rx);
+    remove(tmp_nd); remove(tmp_all); remove(tmp_95); remove(tmp_rx); remove(tmp_byp_tx); remove(tmp_byp_rx);
     return ok;
 }

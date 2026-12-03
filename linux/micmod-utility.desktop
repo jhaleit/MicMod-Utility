@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=MicMod Utility
+Comment=Unofficial firmware customizer for compatible DM40 Pro hardware
+Exec=micmod-utility
+Terminal=false
+Categories=AudioVideo;Utility;

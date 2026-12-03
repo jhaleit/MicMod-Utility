@@ -1,8 +1,6 @@
 #import <Cocoa/Cocoa.h>
 #include "dm40pro.h"
 
-#define DM40_OFFICIAL_FW_URL @"https://update.maono.com/limit/DM40Pro_Upgrade_Tool.zip"
-
 NSString *DM40FirmwareDirectory(void);
 BOOL DM40HasValidFirmware(NSString *dir);
 BOOL DM40ExtractFirmwareFromZip(NSString *zipPath, NSString *destDir,

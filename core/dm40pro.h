@@ -219,6 +219,11 @@ bool dm40_flash_firmware(const char *up_path, const char *reset_bin_path,
                          char *err, size_t err_len);
 bool dm40_run_self_test(const char *fw_dir);
 
+#define DM40_OFFICIAL_FW_URL "https://update.maono.com/limit/DM40Pro_Upgrade_Tool.zip"
+#define DM40_TX_STOCK_FILE   "DM40_Pro_TX_V1.0.6_20250423.up"
+#define DM40_RX_STOCK_FILE   "DM40_Pro_RX_V1.0.6_20250423.up"
+#define DM40_RST_FILE        "reset_6801.bin"
+
 void dm40_mod_opts_default(dm40_mod_opts_t *opts);
 bool dm40_build_modified_up(const char *stock_up_path, const char *out_up_path,
                             const dm40_mod_opts_t *opts, char *err, size_t err_len);
@@ -228,6 +233,23 @@ void dm40_patch_rx_bypass(uint8_t *buf);
 void dm40_patch_tx_hw(uint8_t *buf, const dm40_mod_opts_t *o);
 void dm40_patch_ascii_slot(uint8_t *slot, size_t max_chars, const char *val);
 bool dm40_patcher_self_test(const char *fw_dir);
+
+const void *dm40_memmem(const void *hay, size_t hlen, const void *ndl, size_t nlen);
+bool dm40_strcasestr_has(const char *hay, const char *ndl);
+void dm40_sleep_ms(unsigned int ms);
+bool dm40_mkdir_p(const char *path);
+bool dm40_has_valid_firmware(const char *dir);
+bool dm40_scan_buffer_for_firmware(const uint8_t *buf, size_t len, const char *filename,
+                                    const char *tmp_cand_path,
+                                    uint8_t **tx_out, size_t *tx_len,
+                                    uint8_t **rx_out, size_t *rx_len,
+                                    uint8_t **rst_out, size_t *rst_len);
+bool dm40_write_firmware_dir(const char *dest_dir,
+                             const uint8_t *tx, size_t tx_len,
+                             const uint8_t *rx, size_t rx_len,
+                             const uint8_t *rst, size_t rst_len,
+                             char *err, size_t err_len);
+void dm40_format_summary(const dm40_mod_opts_t *o, char *out, size_t out_len);
 
 #ifdef __cplusplus
 }

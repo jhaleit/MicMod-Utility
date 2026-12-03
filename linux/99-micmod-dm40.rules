@@ -1,0 +1,4 @@
+# Allow non-root access to DM40 Pro HID interfaces (VID 0x352F) and SMTLINK bootloader (0x301A:0x2800)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="352f", MODE="0666"
+SUBSYSTEM=="scsi_generic", ATTRS{idVendor}=="301a", ATTRS{idProduct}=="2800", MODE="0666"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="301a", ATTRS{idProduct}=="2800", MODE="0666"

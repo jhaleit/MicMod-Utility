@@ -142,7 +142,7 @@ static void on_log_c(const char *line, void *ctx) {
 
 - (IBAction)onOpenFirmwareLink:(id)sender {
     (void)sender;
-    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:DM40_OFFICIAL_FW_URL]];
+    [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:@DM40_OFFICIAL_FW_URL]];
 }
 
 - (void)finishFirmwareInstall:(BOOL)ok err:(NSString *)err failTitle:(NSString *)failTitle {
